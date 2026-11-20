@@ -9,7 +9,7 @@ function Overview() {
     <Card title="Overview">
       <Typography.Paragraph>Signed in as {admin?.email}.</Typography.Paragraph>
       <Typography.Paragraph type="secondary">
-        Metrics, access requests and feature flags land here next.
+        Approve or reject new accounts under Members. Turn approval on or off under Feature flags.
       </Typography.Paragraph>
     </Card>
   );

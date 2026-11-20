@@ -16,6 +16,14 @@ const schema = z.object({
   ADMIN_EMAIL: z.string().email(),
   ADMIN_PASSWORD_HASH: z.string().min(1),
   JWT_SECRET: z.string().min(32),
+  DATABASE_URL: z.string().min(1),
+  MAIL_PROVIDER: z.enum(['mock', 'smtp']).default('mock'),
+  MAIL_FROM: z.string().default('noreply@wispnote.local'),
+  MAIL_FROM_NAME: z.string().default('WispNote'),
+  SMTP_HOST: z.string().default('localhost'),
+  SMTP_PORT: z.coerce.number().int().positive().default(587),
+  SMTP_USERNAME: z.string().default(''),
+  SMTP_PASSWORD: z.string().default(''),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -39,6 +47,18 @@ export const config = {
   jwt: {
     secret: env.JWT_SECRET,
     ttlSeconds: 12 * 60 * 60,
+  },
+  databaseUrl: env.DATABASE_URL,
+  mail: {
+    provider: env.MAIL_PROVIDER,
+    from: env.MAIL_FROM,
+    fromName: env.MAIL_FROM_NAME,
+    smtp: {
+      host: env.SMTP_HOST,
+      port: env.SMTP_PORT,
+      username: env.SMTP_USERNAME,
+      password: env.SMTP_PASSWORD,
+    },
   },
   webDistPath: path.resolve(import.meta.dirname, '../../../web/dist'),
 };

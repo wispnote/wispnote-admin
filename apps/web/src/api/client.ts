@@ -50,6 +50,9 @@ const Api = {
   post<TResult>(url: string, data?: object) {
     return request<TResult>(url, { method: 'POST', body: JSON.stringify(data ?? {}) });
   },
+  put<TResult>(url: string, data?: object) {
+    return request<TResult>(url, { method: 'PUT', body: JSON.stringify(data ?? {}) });
+  },
 };
 
 export default Api;

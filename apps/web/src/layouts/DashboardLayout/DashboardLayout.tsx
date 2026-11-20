@@ -1,5 +1,5 @@
 import { Button, Layout, Menu, Typography } from 'antd';
-import { DashboardOutlined, LogoutOutlined } from '@ant-design/icons';
+import { DashboardOutlined, FlagOutlined, LogoutOutlined, TeamOutlined } from '@ant-design/icons';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import routes from 'router/routes';
@@ -8,6 +8,8 @@ import { useDashboardLayout } from './DashboardLayout.hooks';
 
 const MENU_ITEMS = [
   { key: routes.overview.path, icon: <DashboardOutlined />, label: routes.overview.title },
+  { key: routes.members.path, icon: <TeamOutlined />, label: routes.members.title },
+  { key: routes.featureFlags.path, icon: <FlagOutlined />, label: routes.featureFlags.title },
 ];
 
 const SIDER_STYLE = { minHeight: '100vh' };

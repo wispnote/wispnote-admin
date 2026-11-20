@@ -1,7 +1,9 @@
 import express from 'express';
 
 import authRouter from './routes/auth.js';
+import featureFlagsRouter from './routes/feature-flags.js';
 import healthRouter from './routes/health.js';
+import membersRouter from './routes/members.js';
 import { ApiHelper } from './utils/api-helper.js';
 import { config } from './utils/config.js';
 import Logging from './utils/logging.js';
@@ -20,6 +22,8 @@ app.use(Logging.requestLogger);
 ///// Routes
 app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/members', membersRouter);
+app.use('/api/feature-flags', featureFlagsRouter);
 
 ///// Web app, 404 and errors
 registerWebStatic(app);

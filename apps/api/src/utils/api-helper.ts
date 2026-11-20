@@ -39,6 +39,10 @@ export class ApiHelper {
     return new ApiError(401, ApiErrorCode.UNAUTHORIZED, 'Authentication required.');
   }
 
+  static notFound(message: string): ApiError {
+    return new ApiError(404, ApiErrorCode.NOT_FOUND, message);
+  }
+
   static notFoundHandler(_req: Request, res: Response): void {
     ApiHelper.getErrorResponse(res, 404, ApiErrorCode.NOT_FOUND, 'Not found.');
   }
