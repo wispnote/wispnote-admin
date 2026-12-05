@@ -1,6 +1,6 @@
 # WispNote Admin
 
-Private admin panel for WispNote. Separate from the open-source monorepo in `../wispnote` on
+Admin panel for WispNote. Separate from the product monorepo in `../wispnote` on
 purpose: the product repo gets no admin endpoints. This repo will talk to the WispNote
 Postgres database directly; today it has no database connection at all.
 
